@@ -1,4 +1,4 @@
-var cacheName = 'playPod-v0.1.46';
+var cacheName = 'playPod-v0.1.47';
 
 var filesToCache = [
   './',
@@ -6,18 +6,14 @@ var filesToCache = [
   './js/main.js',
   './js/zepto.min.js',
   './img/delete.png',
-  './img/download.png',
   './img/edit.png',
   './img/forward.png',
   './img/github.png',
-  './img/headphones.png',
   './img/icon.png',
   './img/menu.png',
   './img/pause.png',
-  './img/plus.png',
   './img/play.png',
-  './img/rewind.png',
-  './img/upload.png'
+  './img/rewind.png'
 ];
 
 self.addEventListener('install', function(e) {
@@ -35,7 +31,7 @@ self.addEventListener('activate', function(e) {
   e.waitUntil(
     caches.keys().then(function(keyList) {
       return Promise.all(keyList.map(function(key) {
-        if (key.startsWith('tiempo-')){
+        if (key.startsWith('playPod-')){
           if (key !== cacheName) {
             console.log('[ServiceWorker] Removing old cache', key);
             return caches.delete(key);

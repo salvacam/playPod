@@ -3,10 +3,6 @@ $(function () {
 	var clickTimer = null;
 
 	var episodios =  JSON.parse(localStorage.getItem("_playpod_episodios"));
-	var escuchados =  JSON.parse(localStorage.getItem("_playpod_escuchados"));
-	if (escuchados == null) {
-		escuchados = [];
-	}
 	var comprobarOidos = [];
 	if (episodios == null){
 		episodios = [ 
@@ -121,13 +117,6 @@ $(function () {
     	$("#lastTime").html(parseInt(parseInt($("#audio")[0].currentTime)/60));
 		$("#playLast")[0].dataset.min = localStorage.getItem("_playpod_time");
 
-    	if (escuchados == null) {
-    		escuchados = [];    		
-    	}
-		if (guid != "" && escuchados.indexOf(guid) === -1) {
-    		escuchados.push(guid);
-			localStorage.setItem("_playpod_escuchados", JSON.stringify(escuchados));
-		}
     	window.scrollTo(0, 0);
     }
     
@@ -174,33 +163,12 @@ $(function () {
 	            var escuchado = "";
 	            if (dataEpisodios[i].guid != "") {
 	            	comprobarOidos.push(dataEpisodios[i].guid);
-					if (escuchados.indexOf(dataEpisodios[i].guid) === -1) {					    		
-	            		escuchado = "oir";
-					}
 	            }
-				$("#listado").append("<div class='justify-between'><div style='width:90%'>"
-					+"<button class='btn btn-sm smooth pista " + escuchado + "' data-pista='" + i 
+				$("#listado").append("<div><button class='btn btn-sm smooth pista' data-pista='" + i 
 					+ "' data-nombre='" + nombrePista + "' data-url='" + dataEpisodios[i].url 
 					+ "' data-guid='" + dataEpisodios[i].guid  +"'> "
-					+ nombrePistaMostrar + "</button></div>"
-					+ " <div><button class='btn btn-sm smooth marcarOido " + escuchado 
-					+ "' data-guid='" + dataEpisodios[i].guid  +"' style='padding:5px;'>"
-					+ " </button> </div></div>");
+					+ nombrePistaMostrar + "</button></div>");
 			}
-
-
-			$(".marcarOido").on("click", function (x) {
-		    	if (escuchados == null) {
-		    		escuchados = [];    		
-		    	} 	
-				$(x.target).removeClass('oir');
-				$(x.target).parent().removeClass('oir');
-				$('.pista.oir[data-guid="' + x.target.dataset.guid + '"]').removeClass('oir');
-				if (escuchados.indexOf(x.target.dataset.guid) === -1) {
-					escuchados.push(x.target.dataset.guid);
-					localStorage.setItem("_playpod_escuchados", JSON.stringify(escuchados));
-				}
-			});
 			
 			$(".pista").on("click", function (x) {
 				$(x.target).removeClass('oir');
@@ -214,9 +182,6 @@ $(function () {
 				} 
 				play(url, nombre, 0, guid);
 			});
-
-			escuchados = escuchados.filter(item => comprobarOidos.includes(item));
-			localStorage.setItem("_playpod_escuchados", JSON.stringify(escuchados));
 
 			paginacion++;
 		}
@@ -360,14 +325,6 @@ $(function () {
         localStorage.setItem("_playpod_playerAudio", $('#playerAudio').is(':checked'));
 	});
 
-	$("#resetOidos").on("click", function () {
-		escuchados = [];
-		localStorage.setItem("_playpod_escuchados", JSON.stringify(escuchados));
-		$("#listado").text("");
-		paginacion = 1;
-	    cargarEpisodios();
-	});
-
     $("#otro-bt").on("click", function (e) {
         if ($("#otro-txt").val() == "" || $("#otro-name").val() == "") {
 			customAlert("Introduce nombre y rss");
@@ -467,13 +424,6 @@ $(function () {
 	$("#playLast").on("click", function (x) {
 		play(x.target.dataset.mp3, x.target.dataset.podcast,x.target.dataset.min, '');
 	});
-
-	$("#oidoTodos").on("click", function (x) {
-		escuchados = comprobarOidos;
-		localStorage.setItem("_playpod_escuchados", JSON.stringify(escuchados));		
-		$('.oir').removeClass('oir');
-	});
-
 
 	$("#tituloApp").on("click", function() {
 	    clickCount++;
