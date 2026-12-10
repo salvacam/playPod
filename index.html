@@ -81,8 +81,12 @@
             .controls { gap: 5px;}            
             #time-display-current, #time-display { font-size: 1.1rem; }
         }
+        .btn-a.title { background: #7da1af; }
+        .btn-a.title:active, .btn-a.title:focus, .btn-a.title:hover { background: #7da1af; }
+        .btn-sm.title.btn-a { padding: 5px 5px 5px; }
 
     </style>
+
     <link rel="manifest" href="./manifest.json">
     <script src="js/zepto.min.js"></script>
     <meta name="description" content="PlayPod">
@@ -126,7 +130,7 @@
                 <div class="text-center"><h4>Añadir programa</h4></div>
                 <div><input id="otro-name" type="text" class="smooth inputConfig" placeholder="Nombre" value=""></div><br>
                 <div><input id="otro-txt" type="text" class="smooth inputConfig" placeholder="RSS" value="" ></div><br>
-                <div class="text-right" style="margin-right:10px"><button id="otro-bt" class="btn btn-sm smooth" style="padding:5px;"><img src="./img/plus.png" alt="Añadir" width="30"></button></div>                
+                <div class="text-right" style="margin-right:10px"><button id="otro-bt" class="btn btn-sm smooth" style="font-size: 35px; padding: 0 10px;">+</button></div>                
                 <hr/>
             </div>
 
@@ -140,8 +144,8 @@
                 <hr/>
                 <div class="justify-around">     
                     <input type="file" id="jsonFile" accept=".json" style="display:none">                        
-                    <button id="uploadEpisodios" class="btn btn-sm smooth" style="padding:5px;"><img src="./img/upload.png" alt="Subir listado de episodios" width="30"></button>
-                    <button id="downloadEpisodios" class="btn btn-sm smooth" style="padding:5px;"><img src="./img/download.png" alt="Descarga listado de episodios" width="30"></button>
+                    <button id="uploadEpisodios" class="btn btn-sm smooth" style="font-size: 35px; padding: 0 10px;"><b>&uarr;</b></button>
+                    <button id="downloadEpisodios" class="btn btn-sm smooth" style="font-size: 35px; padding: 0 10px;"><b>&darr;</b></button>
                 </div><br>
             </div>
         </div>

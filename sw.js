@@ -1,4 +1,5 @@
-var cacheName = 'playPod-v0.1.47';
+var cacheName = 'playPod-v0.1.48';
+var cacheNameFirst = 'playPod-';
 
 var filesToCache = [
   './',
@@ -31,7 +32,7 @@ self.addEventListener('activate', function(e) {
   e.waitUntil(
     caches.keys().then(function(keyList) {
       return Promise.all(keyList.map(function(key) {
-        if (key.startsWith('playPod-')){
+        if (key.startsWith(cacheNameFirst)){
           if (key !== cacheName) {
             console.log('[ServiceWorker] Removing old cache', key);
             return caches.delete(key);
