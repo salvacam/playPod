@@ -157,9 +157,9 @@ $(function () {
 
 			for (var i = 0; i < dataEpisodios.length; i++) {
 
-	            var nombrePista = dataEpisodios[i].title + " <i>{ " + dataEpisodios[i].name +  " }</i> ";
+	            var nombrePista = dataEpisodios[i].title + " <i class='title btn btn-sm btn-a'>" + dataEpisodios[i].name + "</i> ";
 	            nombrePista = nombrePista.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
-	            var nombrePistaMostrar = dataEpisodios[i].title + "<div class='row'> <div class='title btn btn-sm btn-a'> " + dataEpisodios[i].name +  " - " + dataEpisodios[i].duration + "</div></div>";
+	            var nombrePistaMostrar = dataEpisodios[i].title + "<div class='row'> <div class='title btn btn-sm btn-a'> " + dataEpisodios[i].name + " </div> " + dataEpisodios[i].duration + "</div>";
 	            var escuchado = "";
 	            if (dataEpisodios[i].guid != "") {
 	            	comprobarOidos.push(dataEpisodios[i].guid);
