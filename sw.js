@@ -1,4 +1,4 @@
-var cacheName = 'playPod-v0.1.49';
+var cacheName = 'playPod-v0.1.50';
 var cacheNameFirst = 'playPod-';
 
 var filesToCache = [

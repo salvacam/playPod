@@ -107,7 +107,7 @@ $(function () {
 		$("#audio")[0].currentTime = min;
 		$("#audio")[0].title = titleAudio;
         $("#titulo").remove();
-        $("#audioDiv").prepend("<span id='titulo'>" + titleAudio + "</span>");
+        $("#audioDiv").append("<span id='titulo'>" + titleAudio + "</span>");
         localStorage.setItem("_playpod_mp3", cadena);
     	$("#playLast")[0].dataset.mp3 = localStorage.getItem("_playpod_mp3");
         localStorage.setItem("_playpod_title", titleAudio);
@@ -308,6 +308,22 @@ $(function () {
 	audioPlayer.addEventListener('loadedmetadata', () => {
 	    timeDisplay.textContent = `${formatTime(audioPlayer.duration)}`;
 	});
+
+	if ("mediaSession" in navigator) {
+		//alert("mediaSession");
+
+	  try {
+	    navigator.mediaSession.setActionHandler("togglemicrophone", () => {
+	      //isMicActive = !isMicActive;
+	      // Aquí silencias/activas tu MediaStreamTrack de audio
+	      alert("boton");
+	      $("#play").trigger("click");
+	      //navigator.mediaSession.setMicrophoneActive?.(isMicActive);
+	    });
+	  } catch (err) {
+	    console.warn("togglemicrophone no soportado:", err);
+	  }
+	}
 
     $('#configToggle').on('click', function() {
         $('#config').toggleClass('show');
