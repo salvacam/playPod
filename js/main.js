@@ -501,7 +501,6 @@ $(function () {
 		//alert("mediaSession");
 
 	var lastShakeTime = 0;
-	var COOLDOWN_MS = 800;    // Evita dobles disparos
 
 	function getShakeThreshold() {
 	  var raw = $("#shakeInput").val();
@@ -509,15 +508,34 @@ $(function () {
 	  return Number.isFinite(value) && value > 0 ? value : 14;
 	}
 
-	const savedThreshold = localStorage.getItem("playpod_shake_threshold");
+	function getCooldownMs() {
+	  var raw = $("#cooldownInput").val();
+	  var value = parseFloat(raw);
+	  return Number.isFinite(value) && value > 0 ? value : 800;
+	}
+
+	var savedThreshold = localStorage.getItem("playpod_shake_threshold");
 	if (savedThreshold !== null) {
   		$("#shakeInput").val(savedThreshold);
+	}
+
+	var savedCooldown = localStorage.getItem("playpod_cooldown_ms");
+	if (savedCooldown !== null) {
+  		$("#cooldownInput").val(savedCooldown);
 	}
 
 	$("#shakeInput").on("input change", function () {
 	  const value = parseFloat($(this).val());
 	  if (Number.isFinite(value) && value > 0) {
 	    localStorage.setItem("playpod_shake_threshold", String(value));
+	  }
+	});
+
+	$("#cooldownInput").on("input change", function () {
+	  syncCooldownMs();
+	  var value = parseFloat($(this).val());
+	  if (isValidPositiveNumber(value)) {
+	    localStorage.setItem("playpod_cooldown_ms", String(value));
 	  }
 	});
 
@@ -529,6 +547,7 @@ $(function () {
 	  var magnitude = Math.sqrt(acc.x ** 2 + acc.y ** 2 + acc.z ** 2);
 	  var delta = Math.abs(magnitude - 9.81);
 	  var threshold = getShakeThreshold();
+	  var COOLDOWN_MS = getCooldownMs();
 
 	  const now = Date.now();
 	  if (delta > threshold && now - lastShakeTime > COOLDOWN_MS) {
@@ -536,19 +555,6 @@ $(function () {
 	    $("#play").trigger("click");
 	  }
 	});
-
-  	try {
-	    navigator.mediaSession.setActionHandler("togglemicrophone", () => {
-	      //isMicActive = !isMicActive;
-	      // Aquí silencias/activas tu MediaStreamTrack de audio
-	      alert("boton");
-	      $("#play").trigger("click");
-	      //navigator.mediaSession.setMicrophoneActive?.(isMicActive);
-	    });
-	  } catch (err) {
-	    console.warn("togglemicrophone no soportado:", err);
-	  }
-	}
 
 	if ('serviceWorker' in navigator) {
 	  navigator.serviceWorker.register('./sw.js')
