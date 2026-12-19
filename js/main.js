@@ -101,6 +101,7 @@ $(function () {
 	}
 
     function play(cadena, titleAudio, min, guid) {
+    	alert(cadena);
 		$("#play").removeClass("play");
         $("#audio").attr("src", cadena);
         $("#audio").attr("autoplay", "");
@@ -116,11 +117,6 @@ $(function () {
     	localStorage.setItem("_playpod_time", min);    	
     	$("#lastTime").html(parseInt(parseInt($("#audio")[0].currentTime)/60));
 		$("#playLast")[0].dataset.min = localStorage.getItem("_playpod_time");
-
-
-		$("#audio")[0].addEventListener("error", function () {
-		  alert("Error audio: " + (audio.error ? audio.error.code : "0"));
-		});
 
     	window.scrollTo(0, 0);
     }
