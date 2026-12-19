@@ -117,8 +117,8 @@ $(function () {
     	$("#lastTime").html(parseInt(parseInt($("#audio")[0].currentTime)/60));
 		$("#playLast")[0].dataset.min = localStorage.getItem("_playpod_time");
 
-		
-		$("#audio").addEventListener("error", function () {
+
+		$("#audio")[0].addEventListener("error", function () {
 		  alert("Error audio: " + (audio.error ? audio.error.code : "0"));
 		});
 
