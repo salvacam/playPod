@@ -497,9 +497,6 @@ $(function () {
 		$("#play").addClass("play");
 	});
 
-	if ("mediaSession" in navigator) {
-		//alert("mediaSession");
-
 	var lastShakeTime = 0;
 
 	function getShakeThreshold() {
