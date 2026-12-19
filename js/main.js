@@ -101,7 +101,6 @@ $(function () {
 	}
 
     function play(cadena, titleAudio, min, guid) {
-    	alert(cadena);
 		$("#play").removeClass("play");
         $("#audio").attr("src", cadena);
         $("#audio").attr("autoplay", "");
