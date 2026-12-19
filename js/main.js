@@ -529,9 +529,8 @@ $(function () {
 	});
 
 	$("#cooldownInput").on("input change", function () {
-	  syncCooldownMs();
 	  var value = parseFloat($(this).val());
-	  if (isValidPositiveNumber(value)) {
+	  if (Number.isFinite(value) && value > 0) {
 	    localStorage.setItem("playpod_cooldown_ms", String(value));
 	  }
 	});
