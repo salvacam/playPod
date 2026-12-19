@@ -117,6 +117,11 @@ $(function () {
     	$("#lastTime").html(parseInt(parseInt($("#audio")[0].currentTime)/60));
 		$("#playLast")[0].dataset.min = localStorage.getItem("_playpod_time");
 
+		
+		$("#audio").addEventListener("error", function () {
+		  alert("Error audio: " + (audio.error ? audio.error.code : "0"));
+		});
+
     	window.scrollTo(0, 0);
     }
     
@@ -164,10 +169,10 @@ $(function () {
 	            if (dataEpisodios[i].guid != "") {
 	            	comprobarOidos.push(dataEpisodios[i].guid);
 	            }
-				$("#listado").append("<div><button class='btn btn-sm smooth pista' data-pista='" + i 
+				$("#listado").append("<div style='display: inline-flex;margin-bottom:5px'><button class='ocultar visible' data-pista='" + i + "' style='cursor: pointer; border-radius: 4px; margin: 2px 0; max-height: 25px;'>&#9660;</button><button class='btn btn-sm smooth pista' data-pista='" + i 
 					+ "' data-nombre='" + nombrePista + "' data-url='" + dataEpisodios[i].url 
 					+ "' data-guid='" + dataEpisodios[i].guid  +"'> "
-					+ nombrePistaMostrar + "</button></div>");
+					+ nombrePistaMostrar + "</div><br/>");
 			}
 			
 			$(".pista").on("click", function (x) {
@@ -181,6 +186,17 @@ $(function () {
 					guid  = $(x.target).parent()[0].dataset.guid;
 				} 
 				play(url, nombre, 0, guid);
+			});
+
+			$(".ocultar").on("click", function (x) {
+				var pistaId = x.target.dataset.pista;
+				var pista = $('button.pista[data-pista="' + pistaId + '"]');
+
+				var vaAOcultar = $(x.target).hasClass("visible");
+
+				$(x.target).toggleClass("visible", !vaAOcultar).toggleClass("oculto", vaAOcultar);
+				$(x.target).html(vaAOcultar ? "&#9654;" : "&#9660;"); // ▶ contraído / ▼ desplegado
+				pista.toggle(!vaAOcultar);
 			});
 
 			paginacion++;
