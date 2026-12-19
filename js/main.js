@@ -500,22 +500,39 @@ $(function () {
 	if ("mediaSession" in navigator) {
 		//alert("mediaSession");
 
-	let lastShakeTime = 0;
-	const SHAKE_THRESHOLD = 14; // Ajusta según sensibilidad
-	const COOLDOWN_MS = 800;    // Evita dobles disparos
+	var lastShakeTime = 0;
+	var COOLDOWN_MS = 800;    // Evita dobles disparos
+
+	function getShakeThreshold() {
+	  var raw = $("#shakeInput").val();
+	  var value = parseFloat(raw);
+	  return Number.isFinite(value) && value > 0 ? value : 14;
+	}
+
+	const savedThreshold = localStorage.getItem("playpod_shake_threshold");
+	if (savedThreshold !== null) {
+  		$("#shakeInput").val(savedThreshold);
+	}
+
+	$("#shakeInput").on("input change", function () {
+	  const value = parseFloat($(this).val());
+	  if (Number.isFinite(value) && value > 0) {
+	    localStorage.setItem("playpod_shake_threshold", String(value));
+	  }
+	});
 
 	window.addEventListener("devicemotion", (event) => {
-	  const acc = event.accelerationIncludingGravity;
+	  var acc = event.accelerationIncludingGravity;
 	  if (!acc || acc.x === null) return;
 
 	  // Magnitud total menos gravedad aproximada
-	  const magnitude = Math.sqrt(acc.x ** 2 + acc.y ** 2 + acc.z ** 2);
-	  const delta = Math.abs(magnitude - 9.81);
+	  var magnitude = Math.sqrt(acc.x ** 2 + acc.y ** 2 + acc.z ** 2);
+	  var delta = Math.abs(magnitude - 9.81);
+	  var threshold = getShakeThreshold();
 
 	  const now = Date.now();
-	  if (delta > SHAKE_THRESHOLD && now - lastShakeTime > COOLDOWN_MS) {
+	  if (delta > threshold && now - lastShakeTime > COOLDOWN_MS) {
 	    lastShakeTime = now;
-		alert("shake");
 	    $("#play").trigger("click");
 	  }
 	});
