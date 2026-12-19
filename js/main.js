@@ -309,22 +309,6 @@ $(function () {
 	    timeDisplay.textContent = `${formatTime(audioPlayer.duration)}`;
 	});
 
-	if ("mediaSession" in navigator) {
-		//alert("mediaSession");
-
-	  try {
-	    navigator.mediaSession.setActionHandler("togglemicrophone", () => {
-	      //isMicActive = !isMicActive;
-	      // Aquí silencias/activas tu MediaStreamTrack de audio
-	      alert("boton");
-	      $("#play").trigger("click");
-	      //navigator.mediaSession.setMicrophoneActive?.(isMicActive);
-	    });
-	  } catch (err) {
-	    console.warn("togglemicrophone no soportado:", err);
-	  }
-	}
-
     $('#configToggle').on('click', function() {
         $('#config').toggleClass('show');
     	$('body').toggleClass('noscroll');
@@ -512,6 +496,42 @@ $(function () {
 		$('audio')[0].pause();
 		$("#play").addClass("play");
 	});
+
+	if ("mediaSession" in navigator) {
+		//alert("mediaSession");
+
+	let lastShakeTime = 0;
+	const SHAKE_THRESHOLD = 14; // Ajusta según sensibilidad
+	const COOLDOWN_MS = 800;    // Evita dobles disparos
+
+	window.addEventListener("devicemotion", (event) => {
+	  const acc = event.accelerationIncludingGravity;
+	  if (!acc || acc.x === null) return;
+
+	  // Magnitud total menos gravedad aproximada
+	  const magnitude = Math.sqrt(acc.x ** 2 + acc.y ** 2 + acc.z ** 2);
+	  const delta = Math.abs(magnitude - 9.81);
+
+	  const now = Date.now();
+	  if (delta > SHAKE_THRESHOLD && now - lastShakeTime > COOLDOWN_MS) {
+	    lastShakeTime = now;
+		alert("shake");
+	    $("#play").trigger("click");
+	  }
+	});
+
+  	try {
+	    navigator.mediaSession.setActionHandler("togglemicrophone", () => {
+	      //isMicActive = !isMicActive;
+	      // Aquí silencias/activas tu MediaStreamTrack de audio
+	      alert("boton");
+	      $("#play").trigger("click");
+	      //navigator.mediaSession.setMicrophoneActive?.(isMicActive);
+	    });
+	  } catch (err) {
+	    console.warn("togglemicrophone no soportado:", err);
+	  }
+	}
 
 	if ('serviceWorker' in navigator) {
 	  navigator.serviceWorker.register('./sw.js')
